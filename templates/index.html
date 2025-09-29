@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Home - Tourist App{% endblock %}
+{% block content %}
+
+<h2 class="mb-3">Explore Destinations</h2>
+
+<!-- Search Form -->
+<form method="post" class="d-flex mb-4">
+  {% csrf_token %}
+  <input type="text" name="search" class="form-control me-2" placeholder="Search by name...">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<!-- Search Results -->
+{% if data %}
+  <h4>Search Results</h4>
+  <div class="row">
+    {% for d in data %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+          {% if d.image %}
+            <img src="{{ d.image.url }}" class="card-img-top" alt="{{ d.name }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ d.name }}</h5>
+            <p class="card-text">{{ d.description|truncatewords:15 }}</p>
+            <a href="{% url 'destination_fetch' d.id %}" class="btn btn-sm btn-info">View</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No destinations found.</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- All Destinations -->
+<h4 class="mt-4">All Destinations</h4>
+<div class="row">
+  {% for d in destinations %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        {% if d.image %}
+          <img src="{{ d.image.url }}" class="card-img-top" alt="{{ d.name }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ d.name }}</h5>
+          <p class="card-text">{{ d.description|truncatewords:15 }}</p>
+          <a href="{% url 'destination_detail' d.id %}" class="btn btn-sm btn-info">View</a>
+          <a href="{% url 'destination_update' d.id %}" class="btn btn-sm btn-warning">Edit</a>
+          <form action="{% url 'destination_delete' d.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No destinations available.</p>
+  {% endfor %}
+</div>
+
+<!-- Pagination -->
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+    {% if destinations.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ destinations.previous_page_number }}">Previous</a></li>
+    {% endif %}
+    <li class="page-item active"><span class="page-link">{{ destinations.number }}</span></li>
+    {% if destinations.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ destinations.next_page_number }}">Next</a></li>
+    {% endif %}
+  </ul>
+</nav>
+
+{% endblock %}
+
+```

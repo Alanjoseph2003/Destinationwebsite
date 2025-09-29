@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Destination Details{% endblock %}
+
+{% block content %}
+  {% if destination %}
+    <h2>{{ destination.name }}</h2>
+    <p><strong>Weather:</strong> {{ destination.weather }}</p>
+    <p><strong>State:</strong> {{ destination.state }}</p>
+    <p><strong>District:</strong> {{ destination.district }}</p>
+    <p><strong>Description:</strong> {{ destination.description }}</p>
+    <p>
+      <a href="{{ destination.google_map_link }}" target="_blank">View on Google Maps</a>
+    </p>
+
+    {% if destination.images %}
+      <h4>Images</h4>
+      <div class="row">
+        {% for img in destination.images %}
+          <div class="col-md-4 mb-3">
+            <img src="{{ img.image }}" class="img-fluid rounded shadow-sm" alt="{{ destination.name }}">
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No images available for this destination.</p>
+    {% endif %}
+  {% else %}
+    <p>Destination not found.</p>
+  {% endif %}
+{% endblock %}

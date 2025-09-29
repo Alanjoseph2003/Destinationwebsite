@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create Destination{% endblock %}
+{% block content %}
+<h2>Add a New Destination</h2>
+
+<form method="post" enctype="multipart/form-data" class="mt-3 shadow p-4 bg-white rounded">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <div class="mb-3">
+    <label>Upload Images</label>
+    {{ image_form.image }}
+  </div>
+
+  <button type="submit" class="btn btn-success">Create</button>
+</form>
+{% endblock %}
